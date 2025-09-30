@@ -1,0 +1,81 @@
+{% extends 'layouts/baseLayout.html' %} 
+{% block title %}view dishes{% endblock%} 
+{% block style %}
+
+<style>
+  body {
+    background-image: linear-gradient(
+      to right top,
+      #111111,
+      #121019,
+      #111020,
+      #0f0f27,
+      #0a0f2e
+    );
+    min-height: 100vh;
+    height: 100%;
+  }
+
+  #back-btn {
+    opacity: 0.9;
+  }
+
+  #back-btn:hover {
+    opacity: 1;
+  }
+
+  #viewCardBody {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+</style>
+{% endblock %} 
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12" id="card">
+      <div class="card" id="viewCardBody">
+        <div class="card-title text-white h2 text-center my-3">
+          User Task Reports
+        </div>
+        <div class="card-body">
+          <table class="table table-hover table-bordered table-dark" id="table">
+            <thead>
+              <tr class="text-center text-info h4">
+                <th class="align-middle">Users reports</th>
+                <th class="align-middle">Date</th>
+                <th class="align-middle">Work Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if data %} 
+              {% for reports in data %}
+              <tr class="text-center text-white">
+                <td class="h6">{{reports.completion_report}}</td>
+                <td class="h6">{{reports.created_at}}</td>
+                <td class="h6">{{reports.worked_hours}}&nbsp;hr</td>
+                {% endfor %} 
+                {% else %}
+              </tr>
+
+              <tr class="text-center h5">
+                <td colspan="3">No data Found</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+          <div class="d-flex justify-content-center">
+            <a
+              href="{% url 'getUsersAllTask' userId %}"
+              class="btn btn-sm text-white my-4"
+              id="back-btn"
+              style="background-color: #4a7e87; border: none"
+              >Back to list</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

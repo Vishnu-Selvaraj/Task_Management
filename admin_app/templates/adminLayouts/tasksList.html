@@ -1,0 +1,176 @@
+{% extends 'layouts/baseLayout.html' %} 
+{% block title %} User Tasks List {% endblock %} 
+{% block style %}
+<style>
+  body {
+    background-image: linear-gradient(
+      to right top,
+      #111111,
+      #121019,
+      #111020,
+      #0f0f27,
+      #0a0f2e
+    );
+    height: 100vh;
+  }
+
+  .container {
+    padding-top: 80px;
+  }
+
+  #create-btn {
+    padding: 5px 40px;
+    background-color: #1dc9b7;
+    border-radius: 50px;
+    border: none;
+    opacity: 0.9;
+    transition: all 0.5s ease-in-out;
+  }
+
+  #create-btn:hover {
+    opacity: 1;
+    color: #111020;
+  }
+
+  /* #table{
+        background-color:rgba(255, 255, 255, 0.1);
+      } */
+
+  #modalDel {
+    border-radius: 15px;
+    background-color: rgba(10, 12, 51, 0.7);
+  }
+
+  .modalBtn {
+    border-radius: 20px;
+    padding: 5px 20px;
+  }
+
+  #modalInp {
+    background: transparent;
+    border: 1px solid #4d4c4c;
+    color: #fff;
+  }
+
+  #modalInp::placeholder {
+    color: #ccc;
+  }
+
+  @media screen and (min-width: 768px) {
+    .listBtn {
+      padding: 4px 10px;
+    }
+  }
+</style>
+{% endblock %} 
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-12 my-3 mx-auto">
+      <h1 class="text-center text-light">User Task List</h1>
+      <hr class="bg-dark" />
+    </div>
+  </div>
+  <!-------------------------------users page table----------------------------------------->
+  </div>
+
+  <div class="container">
+  <div class="row">
+    <div class="col-12 mx-auto">
+      {% include 'partials/alert.html' %}
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered table-dark" id="table">
+          <thead>
+            <tr class="text-center text-info h4">
+              <th class="align-middle">Title</th>
+              <th class="align-middle">Description</th>
+              <th class="align-middle">Due Date</th>
+              <th class="align-middle">status</th>
+              <th class="align-middle" colspan="3">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if data %} 
+            {% for tasks in data %}
+            <tr class="text-center text-white">
+              <td class="h6">{{tasks.title}}</td>
+              <td class="h6">
+                {{tasks.description}}
+              </td>
+              <td class="h6">
+                {{tasks.due_date}}
+              </td>
+              <td class="h6">
+                {{tasks.status}}
+              </td>
+              <!------------------------------users table action buttons-------------------------------------------->
+              <td class="align-middle p-0">
+                <a class="btn btn-outline-success btn-sm listBtn" 
+                href="{% url 'getUserReports' tasks.assigned_to.id %}"
+                title="View User Reports"
+                  ><i class="fa fa-eye "></i
+                ></a>
+              </td>
+              <td class="align-middle p-0">
+                <a class="btn btn-outline-warning btn-sm listBtn" 
+                href="{% url 'editTasks' tasks.id %}"
+                title="Edit User Reports"
+                  ><i class="fa fa-pencil-square-o"></i
+                ></a>
+              </td>
+              <td class="align-middle">
+                <a
+                  class="btn btn-outline-danger btn-sm listBtn"
+                  href="#deleteModal{{tasks.assigned_to.id}}"
+                  title="Delete task"
+                  data-bs-toggle="modal"
+                  ><i class="fa fa-trash fa-lg"></i
+                ></a>
+              </td>
+            </tr>
+
+            <!------------------------------users tasks Delete Modal-------------------------------------------->
+            <div class="modal fade" id="deleteModal{{tasks.assigned_to.id}}">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" id="modalDel">
+                  <div class="modal-header">
+                    <h4 class="modal-title text-danger">
+                      Are you sure want to delete?
+                    </h4>
+                    <button
+                      type="button"
+                      class="btn-close bg-white border-0"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <form
+                    action="/admin/deleteTasks/{{tasks.id}}/{{tasks.assigned_to.id}}"
+                    method="get"
+                  >
+                    <div class="modal-body text-center mb-4">
+                      <h4 class="my-4 text-white">{{tasks.title}}</h4>
+                      <button class="btn btn-outline-success me-4 modalBtn">
+                        Confirm
+                      </button>
+                      <a href="#" class="btn btn-outline-danger modalBtn"
+                        >Cancel</a
+                      >
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            {% endfor %} 
+            {% else %}
+            <tr class="text-center h5">
+              <td colspan="5">No data Found</td>
+            </tr>
+            {% endif %} 
+            {% endblock %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

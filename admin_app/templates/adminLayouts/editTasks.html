@@ -1,0 +1,106 @@
+{% extends 'layouts/baseLayout.html' %}
+
+{% block title %} Edit tasks {% endblock %}
+   
+{% block style %}
+    <style>
+        body {
+            background-image: linear-gradient(to right top, #111111, #121019, #111020, #0f0f27, #0a0f2e);
+            min-height: 100vh;
+            
+      }
+
+      .container{
+        padding-top: 60px;
+      }
+
+        /* #card{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        } */
+
+        #add-btn:hover{
+            opacity: 0.9;
+        }
+    #createCard{
+        border-radius: 15px;
+        box-shadow: 0px 0px 20px #111;
+
+    }
+
+    #addItineraryForm{
+        display: flex;
+        justify-content: center;
+    }
+    .alertClose{
+        margin-top: -15px !important;
+        float: right;
+        font-size: x-large;
+    }
+
+    </style>
+
+{% endblock %} 
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-10 mx-auto" id="card">
+                <div class="card py-3" id="createCard">
+                    <div class="card-body">
+                        <h1 class="card-title text-center font-weight-bold mb-4" style="color: #7d78ea;">EDIT TASKS</h1>
+                        <!-- Show Error message--> 
+                        {% if error %}
+                            <div class="alert alert-danger alert-dismissible fade show text-center">
+                                    {{error}}
+                                    <button type="button" class="close btn btn-transparent m-0 alertClose" data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                
+                                {% endif %}
+                            <!--Show success message-->
+                            {% if message %}
+                            <div class="alert alert-success alert-dismissible fade show text-center">
+                                    {{message}}
+                                    <button type="button" class="close btn btn-transparent m-0 alertClose" data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                
+                                {% endif %}
+                        <form class="form-group" method="post" action="/admin/editTasks/{{data.id}}">
+                             {% csrf_token %}
+
+                            <label for="title">Title:</label>
+                                <input type="text" class="form-control mb-3" name="title" id="title" placeholder="Enter title" value="{{data.title}}">
+                            <label for="description">Description:</label>
+                                <textarea class="form-control mb-3" rows="3" name="description" id="description" placeholder="Enter description">{{data.description}}</textarea>
+                            
+                                <div class="row">
+                                    <div class="col">
+                                        <label for="due_date">Due Date:</label>
+                                    <input type="date" class="form-control mb-4 col-8" name="due_date" id="due_date" placeholder="Choose Date" value="{{formated_due_date}}">
+                                    </div>
+                                    <div class="col">
+                                        <label for="status">status:</label>
+                                <select name="status" class="form-select" id="status">
+                                    <option value="PENDING">Pending</option>
+                                    <option value="IN PROGRESS">In progress</option>
+                                    <option value="COMPLETED">Completed</option>
+                                </select>
+                                    </div>
+                                </div>
+                                <div class="text-center" id="btn-group">
+                                    <button id="add-btn" class="btn text-white mx-5" style="background-color: #7d78ea;padding: 5px 40px;  border-radius: 10px;">Update</button>
+                                    <a href="{% url 'getUsersAllTask' data.assigned_to.id %}" class="btn btn-danger text-white mx-3" style="padding: 5px 30px; border-radius: 10px;">Cancel</a>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 
